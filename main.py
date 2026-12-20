@@ -58,6 +58,8 @@ def jpeg_dimensions(data):
 
 
 def check_image(data):
+    if not data:
+        fail("entry.png is empty")
     if len(data) > MAX_BYTES:
         fail(f"entry.png is {len(data)} bytes, over the {MAX_BYTES} limit")
     if not data.startswith(JPEG_MAGIC):
